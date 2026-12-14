@@ -469,7 +469,7 @@ const TOPICS = {
       {q:'A carnival game has expected winnings E(X) = −$0.25. Which interpretation is right?', o:['Over many, many games, players lose about $0.25 per game on average','You lose $0.25 every time you play','You will lose $0.25 on your next game','You have a 25% chance of losing'], a:0, why:'The mean of a random variable is a long-run average over many repetitions. It says nothing certain about one game.'}],
     prac:{pre:'<p class="ptext"><i>X</i> = number of children in a randomly chosen family.</p><div class="vt-wrap"><table class="vt"><thead><tr><th><i>x</i></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>P(<i>x</i>)</td><td>0.25</td><td>0.35</td><td>0.22</td><td>?</td><td>0.05</td></tr></tbody></table></div>',
       items:[['P(<i>X</i> = 4)',0.13,.001],['P(<i>X</i> ≥ 3)',0.40,.001],['μ<sub><i>X</i></sub>',2.38,.005],['σ<sub><i>X</i></sub> (2 decimals)',1.14,.006]],
-      hint:'The missing probability is 1 minus the others. For the mean, multiply each x by its probability and add. On a TI-84, put x in L1 and P(x) in L2, then run 1-Var Stats L1, L2.'}},
+      hint:'The missing probability is 1 minus the others. For the mean, multiply each x by its probability and add. In Desmos, type D = discretedist([1, 2, 3, 4, 5], [0.25, 0.35, 0.22, 0.13, 0.05]). Then mean(D) gives μ and stdev(D) gives σ.'}},
   T2: {n:2, t:'Transforming Random Variables',
     std:[['CED 2.9','Parameters of Random Variables (linear transformations)']],
     goal:'Find the mean and SD of Y = a + bX from the mean and SD of X.',
@@ -497,12 +497,12 @@ const TOPICS = {
       {q:'Shade P(62 < X < 69.5).', lo:62, hi:69.5}]}},
   T4: {n:4, t:'Normal Distribution Calculations',
     std:[['CED 2.11','The Normal Distribution']],
-    goal:'Find areas with z-scores or normalcdf, and find values with invNorm.',
-    idea:'Standardize with z = (x − μ) / σ. Use normalcdf(lower, upper, μ, σ) to answer "what proportion?" and invNorm(area to the left, μ, σ) to answer "what value?". Sketch and shade first.',
-    why:'Show your work in words or symbols: name the distribution, the boundary and the direction, like P(X > 50) where X is N(40, 6). Calculator syntax alone isn\'t enough.',
+    goal:'Find areas and percentiles of a Normal distribution with z-scores and Desmos.',
+    idea:'Standardize with z = (x − μ) / σ. In Desmos, type normaldist(μ, σ) and pick the area: Left (below a bound), Right (above a bound), Inner (between two bounds) or Outer (outside two bounds). To answer "what value?", move the bound until the area matches the percent you want. Sketch and shade first.',
+    why:'Show your work in words or symbols: name the distribution, the boundary and the direction, like P(X > 50) where X is N(40, 6). A Desmos input alone isn\'t enough.',
     mcq:[
-      {q:'Battery life X is N(40, 6) hours. Which calculation gives P(X > 50)?', o:['normalcdf(50, 1E99, 40, 6)','normalcdf(−1E99, 50, 40, 6)','invNorm(0.50, 40, 6)','normalcdf(40, 50, 6, 1)'], a:0, why:'"Greater than 50" runs from 50 up to a huge upper bound, with μ = 40 and σ = 6.'},
-      {q:'What battery life marks the top 10%?', o:['invNorm(0.90, 40, 6) ≈ 47.7 hours','invNorm(0.10, 40, 6) ≈ 32.3 hours','normalcdf(0.90, 1E99, 40, 6)','40 + 0.10(6) = 40.6 hours'], a:0, why:'invNorm uses the area to the left. The top 10% has 90% below it, so x = 40 + 1.2816(6) ≈ 47.7.'}],
+      {q:'Battery life X is N(40, 6) hours. Which Desmos input gives P(X > 50)?', o:['normaldist(40, 6), Right, bound 50','normaldist(40, 6), Left, bound 50','normaldist(50, 6), Right, bound 40','normaldist(40, 6), Inner, bounds 40 and 50'], a:0, why:'"Greater than 50" is the area to the right of 50. The mean and SD go in normaldist, and Inner from 40 to 50 only covers the piece between them.'},
+      {q:'What battery life marks the top 10%? In Desmos, set normaldist(40, 6) to Right and move the bound until the area is 0.10. Where does the bound land?', o:['About 47.7 hours','About 32.3 hours','About 40.6 hours','About 50 hours'], a:0, why:'A right-tail area of 0.10 starts at x ≈ 40 + 1.28(6) ≈ 47.7. At 32.3 hours, the left tail is 0.10, which is the bottom 10%.'}],
     graph:{mu:40, sd:6, step:1, unit:'hrs', ctx:'Battery life', targets:[
       {q:'Shade P(X < 30): batteries that die before 30 hours.', lo:null, hi:30},
       {q:'Shade P(X > 50).', lo:50, hi:null},
@@ -512,14 +512,14 @@ const TOPICS = {
   T5: {n:5, t:'Binomial Random Variables',
     std:[['CED 2.10','The Binomial Distribution']],
     goal:'Decide whether a setting is binomial, then find P(X = k), P(X ≤ k), μX = np and σX = √(np(1 − p)).',
-    idea:'Check BINS: Binary outcomes (success or failure), Independent trials, a fixed Number of trials n, and the Same probability of success p on every trial. Use binompdf(n, p, k) for exactly k and binomcdf(n, p, k) for k or fewer.',
+    idea:'Check BINS: Binary outcomes (success or failure), Independent trials, a fixed Number of trials n, and the Same probability of success p on every trial. In Desmos, type binomialdist(n, p) and pick Left, Right, Inner or Outer. Bounds count, so Right with bound 3 means 3 or more. For exactly k, use Inner with both bounds set to k.',
     why:'Free-response questions often ask you to check the conditions in context before you calculate.',
     mcq:[
       {q:'You guess on all 10 questions of a 4-choice pop quiz. X = number correct. Which describes X?', o:['Binomial with n = 10, p = 0.25','Binomial with n = 4, p = 0.10','Not binomial: the trials aren\'t independent','Not binomial: there\'s no fixed number of trials'], a:0, why:'Each guess is right or wrong, guesses are independent, n = 10 is fixed, and p = 1/4 every time.'},
-      {q:'Same quiz. Which gives P(X ≥ 3)?', o:['1 − binomcdf(10, 0.25, 2)','binomcdf(10, 0.25, 3)','1 − binomcdf(10, 0.25, 3)','binompdf(10, 0.25, 3)'], a:0, why:'P(X ≥ 3) = 1 − P(X ≤ 2), and binomcdf always gives "k or fewer".'}],
+      {q:'Same quiz. Which Desmos input gives the probability of getting at least 3 questions right?', o:['binomialdist(10, 0.25), Right, bound 3','binomialdist(10, 0.25), Left, bound 3','binomialdist(10, 0.25), Right, bound 4','binomialdist(0.25, 10), Right, bound 3'], a:0, why:'"At least 3" means 3 or more right, so shade Right starting at 3. The bound itself counts, and n goes before p.'}],
     prac:{pre:'<p class="ptext">You guess on every question of a 10-question pop quiz with 4 choices each. <i>X</i> = number correct, so <i>n</i> = 10 and <i>p</i> = 0.25. Round to 3 decimals.</p>',
       items:[['P(<i>X</i> = 3)',0.2503,.001],['P(<i>X</i> ≤ 2)',0.5256,.001],['μ<sub><i>X</i></sub>',2.5,.005],['σ<sub><i>X</i></sub>',1.369,.006]],
-      hint:'binompdf(10, 0.25, 3) gives exactly 3. binomcdf(10, 0.25, 2) gives 2 or fewer. μ = np and σ = √(np(1 − p)).'}},
+      hint:'In Desmos, use binomialdist(10, 0.25). Inner with both bounds at 3 gives exactly 3. Left with bound 2 gives 2 or fewer. μ = np and σ = √(np(1 − p)).'}},
   T6: {n:6, t:'Combining Random Variables',
     std:[['CED 2.9','Parameters of Random Variables (sums and differences)']],
     goal:'Find the mean and SD of X + Y and X − Y.',
@@ -607,7 +607,7 @@ const OPENERS = [
   /* 6 */ [{q:'X has mean 10 and Y has mean 4. Find the mean of X − Y.', a:6, why:'Means subtract: 10 − 4 = 6.'},
            {q:'For independent X and Y, Var(X − Y) equals…', o:['Var(X) + Var(Y)','Var(X) − Var(Y)','SD(X) − SD(Y)','Var(X) · Var(Y)'], a:0, why:'Variances add, even for differences.'}],
   /* 7 */ [{q:'A binomial setting has n = 20 and p = 0.4. Find the mean.', a:8, why:'np = 20(0.4) = 8.'},
-           {q:'Which calculator command finds P(X ≤ 4) for a binomial?', o:['binomcdf(n, p, 4)','binompdf(n, p, 4)','normalcdf(4, 1E99, μ, σ)','invNorm(4, μ, σ)'], a:0, why:'cdf adds up "4 or fewer".'}],
+           {q:'n = 20 and p = 0.4. Which Desmos input finds the probability of 4 or fewer successes?', o:['binomialdist(20, 0.4), Left, bound 4','binomialdist(20, 0.4), Right, bound 4','binomialdist(20, 0.4), Inner, bounds 4 and 4','normaldist(20, 0.4), Left, bound 4'], a:0, why:'"4 or fewer" is everything left of 4, including 4. Inner from 4 to 4 is exactly 4 only.'}],
   /* 8 */ null
 ];
 
@@ -615,8 +615,8 @@ const EXAMPLES = {
   T1: {q:'X = 0, 1, 2 with P = 0.2, 0.5, 0.3. Find μX.', s:['μX = 0(0.2) + 1(0.5) + 2(0.3)','= 0 + 0.5 + 0.6 = 1.1','Over many repetitions, X averages about 1.1.']},
   T2: {q:'Pay Y = 25 + 15X, with μX = 20 and σX = 4.', s:['μY = 25 + 15(20) = $325.','σY = 15 × 4 = $60. The + 25 doesn\'t change spread.','Shape of Y matches the shape of X.']},
   T3: {q:'Heights are N(64.5, 2.5). What percent are between 59.5 and 67?', s:['59.5 is 2σ below μ, and 67 is 1σ above.','From −2σ to μ is 95% ÷ 2 = 47.5%.','From μ to +1σ is 68% ÷ 2 = 34%.','Total: 47.5% + 34% = 81.5%.']},
-  T4: {q:'Battery life is N(40, 6). Find P(X < 30).', s:['z = (30 − 40) / 6 ≈ −1.67.','P(Z < −1.67) ≈ 0.0478, or normalcdf(−1E99, 30, 40, 6).','About 4.8% of batteries die before 30 hours.']},
-  T5: {q:'Pop quiz: n = 10, p = 0.25. Find P(X = 3).', s:['Check BINS: right/wrong, independent guesses, n = 10, p = 0.25.','P(X = 3) = C(10, 3)(0.25)³(0.75)⁷','= binompdf(10, 0.25, 3) ≈ 0.250.']},
+  T4: {q:'Battery life is N(40, 6). Find P(X < 30).', s:['z = (30 − 40) / 6 ≈ −1.67.','P(Z < −1.67) ≈ 0.0478. In Desmos: normaldist(40, 6), Left, bound 30.','About 4.8% of batteries die before 30 hours.']},
+  T5: {q:'Pop quiz: n = 10, p = 0.25. Find P(X = 3).', s:['Check BINS: right/wrong, independent guesses, n = 10, p = 0.25.','P(X = 3) = C(10, 3)(0.25)³(0.75)⁷','In Desmos: binomialdist(10, 0.25), Inner, bounds 3 and 3 ≈ 0.250.']},
   T6: {q:'Drive X: μ = 20, σ = 4. Walk Y: μ = 5, σ = 3. Independent. Total time?', s:['Mean: 20 + 5 = 25 minutes.','Variance: 4² + 3² = 16 + 9 = 25.','SD: √25 = 5 minutes.']}
 };
 
@@ -650,7 +650,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
 const p2 = n => String(n).padStart(2,'0');
 const nowD = new Date();
-const today = `${nowD.getFullYear()}-${p2(nowD.getMonth()+1)}-${p2(nowD.getDate())}`;
+const ymd = d => `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+let today = ymd(nowD);
+// Weekdays with no school, so the break countdown skips them.
+const NO_SCHOOL = ['2026-12-11'];
 const fmt = (d, o) => parse(d).toLocaleDateString('en-US', o);
 const md = d => { const x = parse(d); return `${x.getMonth()+1}/${x.getDate()}`; };
 const $ = id => document.getElementById(id);
@@ -746,9 +749,10 @@ function holidayHTML(){
   if (!lastSchool || !myLast || !back || today >= back) return '';
   let k, h, p;
   if (today <= lastSchool) {
-    const n = Math.round((parse(lastSchool) - parse(today)) / 864e5);
+    let n = 0;
+    for (let d = parse(today); d <= parse(lastSchool); d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w > 0 && w < 6 && !NO_SCHOOL.includes(ymd(d))) n++; }
     k = 'Winter break';
-    h = n === 0 ? 'Last day before winter break' : `${n} day${n === 1 ? '' : 's'} until winter break`;
+    h = today === lastSchool ? 'Last day before winter break' : `${n} school day${n === 1 ? '' : 's'} left before winter break`;
     p = `Your last class before break is ${fmt(myLast,{weekday:'long', month:'short', day:'numeric'})}.`;
   } else {
     k = 'Happy holidays'; h = 'Enjoy your winter break';
@@ -922,7 +926,8 @@ function updateGraph(card){
   card.querySelector('[data-tleg]').hidden = st.mode !== 'match';
   const ms = card.querySelector('[data-mstat]'), pr = card.querySelector('[data-gprompt]');
   const z = v => fmtN((v - D.mu) / D.sd), lo = bLabel(st.lo, D, 'lo'), hi = bLabel(st.hi, D, 'hi');
-  const call = `normalcdf(${lo === '−∞' ? '−1E99' : lo}, ${hi === '∞' ? '1E99' : hi}${st.mode === 'explore' ? '' : `, ${fmtN(D.mu)}, ${fmtN(D.sd)}`})`;
+  const head = `normaldist(${fmtN(D.mu)}, ${fmtN(D.sd)})`;
+  const call = lo === '−∞' && hi === '∞' ? `${head}, whole curve` : lo === '−∞' ? `${head}, Left, bound ${hi}` : hi === '∞' ? `${head}, Right, bound ${lo}` : `${head}, Inner, bounds ${lo} and ${hi}`;
   const zl = `${lo === '−∞' ? '' : `z = ${z(st.lo)}`}${lo !== '−∞' && hi !== '∞' ? ' to ' : ''}${hi === '∞' ? '' : `z = ${z(st.hi)}`}`;
   if (st.mode === 'match') {
     const T = D.targets[st.ti], [x0, x1] = ends(D), tl = T.lo == null ? x0 : T.lo, th = T.hi == null ? x1 : T.hi;
@@ -934,7 +939,7 @@ function updateGraph(card){
     const dots = `<span class="dots">${D.targets.map((_,j) => `<i class="${st.won.includes(j) ? 'on' : ''}"></i>`).join('')}</span>`;
     ms.className = 'mstat' + (hit ? ' win' : '');
     ms.innerHTML = hit
-      ? `<b>Matched!</b><span>${zl ? esc(zl) + '. ' : ''}On your calculator:</span><code>${esc(call)}</code>${dots}${all ? `<span>All ${D.targets.length} done. Nice work.</span>` : `<button type="button" class="btn fill" data-gnext>Next one</button>`}`
+      ? `<b>Matched!</b><span>${zl ? esc(zl) + '. ' : ''}In Desmos:</span><code>${esc(call)}</code>${dots}${all ? `<span>All ${D.targets.length} done. Nice work.</span>` : `<button type="button" class="btn fill" data-gnext>Next one</button>`}`
       : `<b>${st.ti + 1} of ${D.targets.length}</b><span>Drag the bounds until your shading fills the dashed green region. Slide all the way left or right for ±∞.</span>${dots}`;
   } else {
     pr.innerHTML = '<b>Standard Normal, Z is N(0, 1).</b> Try ±1, ±2 and ±3 to see the 68–95–99.7 rule.';
@@ -1015,7 +1020,7 @@ function showDay(i){
   h += openerHTML(x);
   h += holidayHTML();
   if (x.event) {
-    h += `<div class="card event"><span class="sq exam">${SV.exam}</span><div><h2>${esc(x.event)}</h2><p>Covers Unit 4: discrete random variables, transforming and combining random variables, Normal distributions and binomial distributions. Bring your graphing calculator.</p></div></div>` + respHTML(x, i) + extraHTML(x);
+    h += `<div class="card event"><span class="sq exam">${SV.exam}</span><div><h2>${esc(x.event)}</h2><p>Covers Unit 4: discrete random variables, transforming and combining random variables, Normal distributions and binomial distributions. Have Desmos ready.</p></div></div>` + respHTML(x, i) + extraHTML(x);
   } else {
     h += respHTML(x, i);
     if (x.topics) {
@@ -1202,6 +1207,13 @@ document.addEventListener('submit', async e => {
 buildDays();
 sel = home;
 showDay(home);
+// If the page stays open overnight, refresh dates when students come back to it.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  const t = ymd(new Date()); if (t === today) return;
+  today = t; buildDays();
+  if (view === 'unit') { renderDays(); showUnit(); } else showDay(home);
+});
 if (location.hash === '#unit') setView('unit');
 if (EMBED) {
   let last = 0;
