@@ -533,6 +533,9 @@ const TOPICS = {
       hint:'Means add or subtract. For SDs, square each one (4 and 2.25), add them, then take the square root, for sums and differences alike.'}}
 };
 
+// Quizlet flashcard sets, shown on both review days.
+const QUIZLETS = [['Quizlet: Random Variables #1','https://quizlet.com/109047727/ap-statistics-random-variables-flash-cards/?i=662g5l&x=1jqt'],['Quizlet: Random Variables #2','https://quizlet.com/171973918/ap-stat-random-variable-flash-cards/?i=662g5l&x=1jqt']];
+
 // Lessons: A and B dates, topics taught, class work (cls), extra practice (ext), homework (hw), answer keys (res).
 const LESSONS = [
   {A:'2026-11-23', B:'2026-11-24', topics:['T1'],
@@ -556,11 +559,12 @@ const LESSONS = [
     res:[['4.8 KEY','https://drive.google.com/file/d/1pEx6Jz55q2pvBlLmIQpUfIjageLuBRfO/view?usp=drive_link'],['4.5 KEY','https://drive.google.com/file/d/1GBM-XjSjvJNP8_5pqgjYcHv9MlD00B5r/view?usp=drive_link']]},
   {A:'2026-12-10', B:'2026-12-14', review:'Unit 4 Review',
     cls:[['Unit 4 MM Review','https://drive.google.com/file/d/1fxQrV89wp1VcDDauSUAj-AZzjWvMY0Hg/view?usp=drive_link'],['More Distribution Practice','https://docs.google.com/document/d/1FzMADsEqL2Rho-LUgOVs5F6x9v7VlG1w/edit?usp=sharing']],
+    ext:QUIZLETS,
     res:[['Unit 4 MM Review KEY','https://drive.google.com/file/d/1pOTCUpDEXH4MjxZ5epW31EY9odR6Gush/view?usp=sharing'],['More Distribution Practice KEY','https://drive.google.com/file/d/12lbYoJuMpzbW_7ukYStkyhOdZNIB8LZ4/view?usp=sharing']],
     note:'No school for students on Friday, Dec 11 (professional development).'},
   {A:'2026-12-15', B:'2026-12-16', review:'Khan and AP Classroom work time',
     cls:['Khan Academy work time','AP Classroom'],
-    ext:[['Ch6 Practice Test','https://drive.google.com/file/d/1Xr6mPQR2s9WI_qcoxb8vWy3wHDAN534j/view?usp=drive_link'],['Colorful Notes','https://drive.google.com/file/d/1ZqzFVuVnCkQrSm0jQzcaUTQ_Cp4c6SgT/view?usp=drive_link']],
+    ext:[...QUIZLETS, ['Ch6 Practice Test','https://drive.google.com/file/d/1Xr6mPQR2s9WI_qcoxb8vWy3wHDAN534j/view?usp=drive_link'],['Colorful Notes','https://drive.google.com/file/d/1ZqzFVuVnCkQrSm0jQzcaUTQ_Cp4c6SgT/view?usp=drive_link']],
     res:[['Ch6 Practice Test KEY','https://drive.google.com/file/d/1oJFGyj6XyhGcJq7o3ojWKmP2lSMs9QLM/view?usp=drive_link']]},
   {A:'2026-12-17', B:'2026-12-18', event:'Unit 4 Test', kind:'exam',
     extra:{title:'Before break', text:'Modeling binomial and geometric distributions with M&M\'s.', links:[['Modeling Binomial & Geometric Distributions Using M&M\'s','https://docs.google.com/document/d/16keXW02usKsugIL9gUR94iUbvkYMxCZ6/edit?usp=sharing'],['Frappy #3','https://drive.google.com/file/d/1N4898Dqn8G9NGNAG_OcXJN47i5-1R_Ba/view?usp=sharing']]}}
@@ -1058,7 +1062,7 @@ function showUnit(){
     <div class="tiles">
       <div class="card tile"><p class="tl">Class days done</p><p class="tv">${done}<span> of ${total}</span></p><div class="meter"><i style="width:${Math.round(done/total*100)}%"></i></div></div>
       <div class="card tile"><p class="tl">Unit 4 test</p><p class="tv">${until(test.d)}</p><p class="ts">${fmt(test.d,{weekday:'long', month:'short', day:'numeric'})}</p></div>
-      <div class="card tile"><p class="tl">Practice test</p><p class="tv">Ch6</p><p class="ts"><a href="${esc(LESSONS[6].ext[0][1])}" target="_blank" rel="noopener">Open it</a> · <a href="${esc(LESSONS[6].res[0][1])}" target="_blank" rel="noopener">Key</a></p></div>
+      <div class="card tile"><p class="tl">Practice test</p><p class="tv">Ch6</p><p class="ts"><a href="${esc(LESSONS[6].ext.find(e => /Practice Test/.test(e[0]))[1])}" target="_blank" rel="noopener">Open it</a> · <a href="${esc(LESSONS[6].res[0][1])}" target="_blank" rel="noopener">Key</a></p></div>
     </div>
     <section><h2 class="sh">Study focus</h2><div class="card pad" id="focus">${focusHTML()}</div></section>
     <section><h2 class="sh">Topics</h2><div class="list">${CODES.map(c => { const t = TOPICS[c]; return `<div class="row trow"><span class="tnum sm">${t.n}</span><div class="tinfo"><button type="button" class="btn plain" style="padding:0;min-height:0;color:var(--label);font-size:16px;white-space:normal;text-align:left" data-go="${lessonOf(c)}">${esc(t.t)}</button><span class="chips">${t.std.map(s => `<span class="chip">${esc(s[0])}</span>`).join('')}</span></div>${confHTML(c)}</div>`; }).join('')}</div></section>
